@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Aplikasi Order Toko Kue Zakiah Cookies</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Aplikasi pemesanan kue Zakiah Cookies dengan desain modern dan responsif.">
+  <style>
+    :root {
+      --primary: #a15c38;
+      --secondary: #f5e6da;
+      --accent: #e3b98d;
+      --success: #4caf50;
+      --danger: #e74c3c;
+      --bg: #fffaf6;
+      --text: #2d2d2d;
+      --radius: 12px;
+      --shadow: 0 4px 18px rgba(160, 120, 80, 0.12);
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', 'Roboto', Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      box-sizing: border-box;
+    }
+
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 1rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: var(--shadow);
+    }
+
+    header h1 {
+      font-size: 1.4rem;
+      margin: 0;
+      letter-spacing: 1px;
+    }
+
+    nav {
+      display: flex;
+      gap: 1rem;
+    }
+
+    nav button {
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 1rem;
+      cursor: pointer;
+      padding: 0.5rem 1rem;
+      border-radius: var(--radius);
+      transition: background 0.2s;
+    }
+
+    nav button.active,
+    nav button:focus {
+      background: var(--accent);
+      color: var(--primary);
+      outline: none;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 2rem auto;
+      background: #fff;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 2rem 1rem;
+    }
+
+    /* Cake List */
+    .cakes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .cake-card {
+      background: var(--secondary);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(160, 120, 80, 0.08);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.15s;
+    }
+
+    .cake-card:hover,
+    .cake-card:focus-within {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 6px 16px rgba(160, 120, 80, 0.14);
+    }
+
+    .cake-img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      background: #eee;
+    }
+
+    .cake-content {
+      padding: 1rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .cake-title {
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin: 0 0 0.3rem 0;
+    }
+
+    .cake-desc {
+      font-size: 0.97rem;
+      color: #7d5c49;
+      margin-bottom: 0.5rem;
+    }
+
+    .cake-price {
+      font-weight: bold;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .cake-rating {
+      color: #f7b731;
+      font-size: 1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .button {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius);
+      padding: 0.6rem 1rem;
+      font-size: 1rem;
+      cursor: pointer;
+      margin-top: 0.5rem;
+      transition: background 0.2s;
+    }
+
+    .button:active,
+    .button:focus {
+      background: var(--accent);
+      color: var(--primary);
+      outline: none;
+    }
+
+    /* Filter */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      align-items: center;
+    }
+    .filter-bar label {
+      font-size: 1rem;
+      margin-right: 0.5rem;
+    }
+    .filter-bar select, .filter-bar input[type="text"] {
+      padding: 0.5rem 0.7rem;
+      border: 1px solid #ddd;
+      border-radius: var(--radius);
+      font-size: 1rem;
+    }
+
+    /* Custom Cake Form */
+    .form-section {
+      max-width: 400px;
+      margin: 2rem auto;
+      background: var(--secondary);
+      padding: 2rem 1.3rem;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      display: none;
+    }
+    .form-section.active {
+      display: block;
+    }
+    .form-section h2 {
+      margin-top: 0;
+      font-size: 1.2rem;
+      text-align: center;
+      margin-bottom: 1.5rem;
+      color: var(--primary);
+    }
+    .form-group {
+      margin-bottom: 1.1rem;
+    }
+    .form-group label {
+      display: block;
+      margin-bottom: 0.3rem;
+    }
+    .form-group input, .form-group textarea, .form-group select {
+      width: 100%;
+      padding: 0.6rem;
+      border: 1px solid #ccc;
+      border-radius: var(--radius);
+      font-size: 1rem;
+    }
+    .form-group textarea {
+      min-height: 60px;
+      resize: vertical;
+    }
+    .form-feedback {
+      margin-top: 1rem;
+      padding: 0.7rem 1rem;
+      border-radius: var(--radius);
+      font-size: 1rem;
+      text-align: center;
+    }
+    .form-feedback.success {
+      background: #eafbe7;
+      color: var(--success);
+      border: 1px solid var(--success);
+    }
+    .form-feedback.error {
+      background: #faeaea;
+      color: var(--danger);
+      border: 1px solid var(--danger);
+    }
+    /* Order Tracking */
+    .order-tracking {
+      max-width: 480px;
+      margin: 2rem auto;
+      background: var(--secondary);
+      padding: 2rem 1.3rem;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      display: none;
+    }
+    .order-tracking.active {
+      display: block;
+    }
+    .order-status {
+      margin-top: 1.3rem;
+      padding: 1rem;
+      border-radius: var(--radius);
+      background: #f7fbe7;
+      border: 1px solid #b7d149;
+      color: #6d8c32;
+      font-size: 1.1rem;
+      text-align: center;
+    }
+    /* Bakery Profiles */
+    .bakeries-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1.3rem;
+    }
+    .bakery-card {
+      background: var(--secondary);
+      border-radius: var(--radius);
+      box-shadow: 0 2px 8px rgba(160, 120, 80, 0.08);
+      padding: 1rem;
+      text-align: center;
+    }
+    .bakery-img {
+      width: 70px;
+      height: 70px;
+      object-fit: cover;
+      border-radius: 50%;
+      background: #eee;
+      margin-bottom: 0.7rem;
+    }
+    .bakery-name {
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+    .bakery-rating {
+      color: #f7b731;
+      font-size: 1rem;
+    }
+    .bakery-desc {
+      font-size: 0.95rem;
+      color: #7d5c49;
+      margin-bottom: 0.5rem;
+    }
+    @media (max-width: 600px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 1rem;
+      }
+      main {
+        padding: 1rem 0.3rem;
+      }
+      .form-section, .order-tracking {
+        padding: 1rem 0.5rem;
+      }
+    }
+    /* Accessibility */
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+    button:focus, input:focus, select:focus, textarea:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Toko Kue Zakiah Cookies</h1>
+    <nav aria-label="Navigasi utama">
+      <button id="nav-browse" class="active" aria-current="page">Jelajahi Kue</button>
+      <button id="nav-custom">Desain Kue</button>
+      <button id="nav-track">Lacak Pesanan</button>
+      <button id="nav-bakery">Profil Toko</button>
+    </nav>
+  </header>
+  <main>
+    <!-- Cake Browsing -->
+    <section id="section-browse">
+      <div class="filter-bar" aria-label="Filter kue">
+        <label for="filter-cake">Kategori:</label>
+        <select id="filter-cake">
+          <option value="">Semua</option>
+          <option value="ultah">Kue Ulang Tahun</option>
+          <option value="kering">Kue Kering</option>
+          <option value="basah">Kue Basah</option>
+          <option value="cookies">Cookies</option>
+        </select>
+        <label for="search-cake">Cari:</label>
+        <input type="text" id="search-cake" placeholder="Cari kue...">
+      </div>
+      <div class="cakes-grid" id="cakes-list" aria-live="polite"></div>
+    </section>
+    <!-- Custom Cake Design -->
+    <section id="section-custom" class="form-section" aria-labelledby="custom-title">
+      <h2 id="custom-title">Desain Kue Khusus</h2>
+      <form id="custom-cake-form" autocomplete="off">
+        <div class="form-group">
+          <label for="nama">Nama Anda</label>
+          <input type="text" id="nama" name="nama" required maxlength="40" autocomplete="name">
+        </div>
+        <div class="form-group">
+          <label for="telepon">No. Telepon</label>
+          <input type="tel" id="telepon" name="telepon" required maxlength="15" pattern="^[0-9+ ]+$" autocomplete="tel">
+        </div>
+        <div class="form-group">
+          <label for="jenis">Jenis Kue</label>
+          <select id="jenis" name="jenis" required>
+            <option value="">Pilih</option>
+            <option value="ultah">Kue Ulang Tahun</option>
+            <option value="kering">Kue Kering</option>
+            <option value="basah">Kue Basah</option>
+            <option value="cookies">Cookies</option>
+            <option value="lainnya">Lainnya</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="ukuran">Ukuran / Berat Kue</label>
+          <input type="text" id="ukuran" name="ukuran" placeholder="(misal: 1kg, 20x20 cm)" required maxlength="25">
+        </div>
+        <div class="form-group">
+          <label for="catatan">Catatan Desain Khusus</label>
+          <textarea id="catatan" name="catatan" placeholder="Tulis permintaan khusus, warna, dll." required maxlength="120"></textarea>
+        </div>
+        <button type="submit" class="button">Pesan Kue Khusus</button>
+        <div id="custom-cake-feedback" class="form-feedback" role="alert" style="display:none"></div>
+      </form>
+    </section>
+    <!-- Order Tracking -->
+    <section id="section-track" class="order-tracking" aria-labelledby="track-title">
+      <h2 id="track-title">Lacak Pesanan</h2>
+      <form id="track-form" autocomplete="off">
+        <div class="form-group">
+          <label for="order-id">ID Pesanan</label>
+          <input type="text" id="order-id" name="order-id" required maxlength="10" pattern="^[A-Za-z0-9]+$" autocomplete="off">
+        </div>
+        <button type="submit" class="button">Lacak</button>
+        <div id="track-feedback" class="form-feedback" role="alert" style="display:none"></div>
+      </form>
+      <div id="order-status" class="order-status" style="display:none"></div>
+    </section>
+    <!-- Bakery Profiles -->
+    <section id="section-bakery" style="display:none;">
+      <h2 style="text-align:center;color:var(--primary);margin-top:0;">Profil Toko & Penilaian</h2>
+      <div class="bakeries-list" id="bakeries-list"></div>
+    </section>
+  </main>
+  <script>
+    // ========== Navigation ==========
+    const navBrowse = document.getElementById('nav-browse');
+    const navCustom = document.getElementById('nav-custom');
+    const navTrack = document.getElementById('nav-track');
+    const navBakery = document.getElementById('nav-bakery');
+    const sections = {
+      browse: document.getElementById('section-browse'),
+      custom: document.getElementById('section-custom'),
+      track: document.getElementById('section-track'),
+      bakery: document.getElementById('section-bakery')
+    };
+    function showSection(name) {
+      for (const key in sections) {
+        sections[key].style.display = key === name ? (key === "custom" || key === "track" ? "block" : "") : "none";
+      }
+      [navBrowse, navCustom, navTrack, navBakery].forEach(btn => btn.classList.remove('active'));
+      if (name === 'browse') navBrowse.classList.add('active');
+      if (name === 'custom') navCustom.classList.add('active');
+      if (name === 'track') navTrack.classList.add('active');
+      if (name === 'bakery') navBakery.classList.add('active');
+    }
+    navBrowse.addEventListener('click', () => showSection('browse'));
+    navCustom.addEventListener('click', () => showSection('custom'));
+    navTrack.addEventListener('click', () => showSection('track'));
+    navBakery.addEventListener('click', () => showSection('bakery'));
+
+    // ========== Cake Data ==========
+    const cakes = [
+      {
+        id: "C001",
+        name: "Kue Ulang Tahun Coklat",
+        category: "ultah",
+        desc: "Kue coklat lembut dihias buttercream, cocok untuk perayaan ulang tahun.",
+        price: 180000,
+        img: "https://images.unsplash.com/photo-1519864600265-abb23847ef2c?auto=format&fit=crop&w=400&q=80",
+        rating: 4.9
+      },
+      {
+        id: "C002",
+        name: "Cookies Kacang Mede",
+        category: "cookies",
+        desc: "Cookies renyah dengan kacang mede pilihan dan aroma mentega.",
+        price: 70000,
+        img: "https://images.unsplash.com/photo-1542444459-db68ac1c90b9?auto=format&fit=crop&w=400&q=80",
+        rating: 4.8
+      },
+      {
+        id: "C003",
+        name: "Kue Basah Lapis Legit",
+        category: "basah",
+        desc: "Lapis legit klasik, aroma rempah, tekstur lembut dan legit.",
+        price: 95000,
+        img: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=400&q=80",
+        rating: 4.6
+      },
+      {
+        id: "C004",
+        name: "Kue Kering Nastar",
+        category: "kering",
+        desc: "Nastar homemade, isi selai nanas asli, lembut dan manis.",
+        price: 75000,
+        img: "https://images.unsplash.com/photo-1464306076886-debca5e8a6b0?auto=format&fit=crop&w=400&q=80",
+        rating: 4.7
+      },
+      {
+        id: "C005",
+        name: "Cookies Choco Chips",
+        category: "cookies",
+        desc: "Cookies klasik dengan choco chips melimpah.",
+        price: 68000,
+        img: "https://images.unsplash.com/photo-1519864600265-abb23847ef2c?auto=format&fit=crop&w=400&q=80",
+        rating: 4.5
+      },
+      {
+        id: "C006",
+        name: "Kue Ulang Tahun Red Velvet",
+        category: "ultah",
+        desc: "Red velvet moist, cream cheese frosting, tampilan elegan.",
+        price: 200000,
+        img: "https://images.unsplash.com/photo-1464306076886-debca5e8a6b0?auto=format&fit=crop&w=400&q=80",
+        rating: 4.9
+      },
+      {
+        id: "C007",
+        name: "Kue Basah Brownies Kukus",
+        category: "basah",
+        desc: "Brownies kukus coklat legit, lembut & moist.",
+        price: 95000,
+        img: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=400&q=80",
+        rating: 4.8
+      }
+    ];
+
+    // ========== Cake Filtering ==========
+    const cakesList = document.getElementById('cakes-list');
+    const filterCake = document.getElementById('filter-cake');
+    const searchCake = document.getElementById('search-cake');
+
+    function renderCakes() {
+      const cat = filterCake.value;
+      const q = searchCake.value.trim().toLowerCase();
+      const filtered = cakes.filter(cake => {
+        return (!cat || cake.category === cat) &&
+          (!q || cake.name.toLowerCase().includes(q) || cake.desc.toLowerCase().includes(q));
+      });
+      cakesList.innerHTML = filtered.length ? filtered.map(cake => `
+        <article class="cake-card" tabindex="0" aria-label="${cake.name}">
+          <img src="${cake.img}" alt="Gambar ${cake.name}" class="cake-img" loading="lazy">
+          <div class="cake-content">
+            <div>
+              <h3 class="cake-title">${cake.name}</h3>
+              <div class="cake-desc">${cake.desc}</div>
+            </div>
+            <div>
+              <div class="cake-price">Rp${cake.price.toLocaleString('id-ID')}</div>
+              <div class="cake-rating">${'★'.repeat(Math.round(cake.rating))} <span style="color:#777;font-size:0.98em">(${cake.rating})</span></div>
+              <button class="button" onclick="orderCake('${cake.id}')" aria-label="Pesan ${cake.name}">Pesan</button>
+            </div>
+          </div>
+        </article>
+      `).join('') : '<div style="text-align:center;color:#bba;">Tidak ditemukan kue.</div>';
+    }
+
+    filterCake.addEventListener('change', renderCakes);
+    searchCake.addEventListener('input', renderCakes);
+
+    // ========== Order Cake ==========
+    window.orderCake = function(cakeId) {
+      const cake = cakes.find(c => c.id === cakeId);
+      if (!cake) return;
+      const nama = prompt(`Masukkan nama Anda untuk memesan "${cake.name}":`);
+      if (!nama) return alert('Nama tidak boleh kosong.');
+      alert(`Terima kasih, ${nama}! Pesanan kue "${cake.name}" telah diterima. Kami akan menghubungi Anda untuk konfirmasi.`);
+    }
+
+    // ========== Custom Cake ==========
+    const customForm = document.getElementById('custom-cake-form');
+    const customFeedback = document.getElementById('custom-cake-feedback');
+    customForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      customFeedback.style.display = 'none';
+      const data = {
+        nama: customForm.nama.value.trim(),
+        telepon: customForm.telepon.value.trim(),
+        jenis: customForm.jenis.value,
+        ukuran: customForm.ukuran.value.trim(),
+        catatan: customForm.catatan.value.trim()
+      };
+      // Simple validation
+      if (!data.nama || !data.telepon || !data.jenis || !data.ukuran || !data.catatan) {
+        customFeedback.textContent = 'Semua data harus diisi.';
+        customFeedback.className = 'form-feedback error';
+        customFeedback.style.display = 'block';
+        return;
+      }
+      // Simulate submit
+      setTimeout(() => {
+        customFeedback.textContent = 'Pesanan kue khusus Anda telah dikirim! Kami akan menghubungi Anda melalui WhatsApp/SMS.';
+        customFeedback.className = 'form-feedback success';
+        customFeedback.style.display = 'block';
+        customForm.reset();
+      }, 900);
+    });
+
+    // ========== Order Tracking ==========
+    const trackForm = document.getElementById('track-form');
+    const trackFeedback = document.getElementById('track-feedback');
+    const orderStatus = document.getElementById('order-status');
+    trackForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      trackFeedback.style.display = 'none';
+      orderStatus.style.display = 'none';
+      const orderId = trackForm['order-id'].value.trim();
+      if (!orderId) {
+        trackFeedback.textContent = 'ID Pesanan wajib diisi.';
+        trackFeedback.className = 'form-feedback error';
+        trackFeedback.style.display = 'block';
+        return;
+      }
+      // Simulate tracking
+      setTimeout(() => {
+        if (orderId.toUpperCase() === "C001") {
+          orderStatus.textContent = 'Pesanan Anda sedang diproses dan akan segera dikirim!';
+        } else if (orderId.toUpperCase() === "C002") {
+          orderStatus.textContent = 'Pesanan sudah dikirim dan dalam perjalanan ke alamat Anda.';
+        } else {
+          orderStatus.textContent = 'ID Pesanan tidak ditemukan. Silakan cek kembali.';
+        }
+        orderStatus.style.display = 'block';
+      }, 1000);
+    });
+
+    // ========== Bakery Profile ==========
+    const bakeries = [
+      {
+        name: "Zakiah Cookies",
+        img: "https://images.unsplash.com/photo-1519864600265-abb23847ef2c?auto=format&fit=crop&w=80&q=80",
+        desc: "Spesialis kue homemade, cookies, dan kue ulang tahun custom. Berdiri sejak 2010.",
+        rating: 4.9
+      },
+      {
+        name: "Kue Basah Asri",
+        img: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=80&q=80",
+        desc: "Aneka kue basah tradisional dan kekinian, bahan premium.",
+        rating: 4.8
+      }
+    ];
+    const bakeriesList = document.getElementById('bakeries-list');
+    function renderBakeries() {
+      bakeriesList.innerHTML = bakeries.map(bakery => `
+        <div class="bakery-card">
+          <img src="${bakery.img}" alt="Foto ${bakery.name}" class="bakery-img" loading="lazy">
+          <div class="bakery-name">${bakery.name}</div>
+          <div class="bakery-rating">${'★'.repeat(Math.round(bakery.rating))} <span style="color:#777;font-size:0.98em">(${bakery.rating})</span></div>
+          <div class="bakery-desc">${bakery.desc}</div>
+        </div>
+      `).join('');
+    }
+
+    // ========== Initialize ==========
+    function init() {
+      showSection('browse');
+      renderCakes();
+      renderBakeries();
+    }
+    window.onload = init;
+  </script>
+</body>
+</html>
